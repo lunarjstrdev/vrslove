@@ -1,0 +1,474 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+    color: crimson;
+    font-family: "Courier New", monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#intro {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.intro-content {
+    width: 90%;
+    max-width: 480px;
+    text-align: left;
+    margin: 0 auto;
+}
+
+.system {
+    color: palevioletred;
+    font-weight: bold;
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px red;
+}
+
+.status {
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    font-style: italic;
+    margin-bottom: 35px;
+}
+
+.ready {
+    color: lime;
+    text-shadow: 0 0 10px lime;
+}
+
+.package {
+    color: darkgray;
+    font-size: 12px;
+    font-style: italic;
+    margin-bottom: 30px;
+    line-height: 2;
+}
+
+.virus {
+    color: crimson;
+    text-shadow: 0 0 10px red;
+}
+
+#decrypt {
+    background: rgba(255, 20, 70, 0.04);
+    border: 1px solid darkred;
+    color: hotpink;
+    padding: 8px 15px;
+    font-family: inherit;
+    font-weight: bold;
+    font-style: italic;
+    font-size: 9px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 20, 70, 0.15);
+    transition: 0.3s;
+}
+
+#decrypt:hover {
+    background: crimson;
+    color: black;
+    box-shadow: 0 0 25px crimson;
+}
+
+#loveVirus {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 15px;
+    text-align: center;
+    background: black;
+    position: relative;
+    overflow: hidden;
+}
+
+#fireworks {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.decrypting,
+#heart,
+#finalMessage {
+    position: relative;
+    z-index: 1;
+}
+
+.decrypting {
+    font-size: 13px;
+    color: lightpink;
+    margin: 15px;
+    line-height: 2;
+    text-shadow: 0 0 10px red;
+}
+
+/* BINARY RAIN */
+
+#binaryRain {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+    pointer-events: none;
+    display: none;
+    background: rgba(0,0,0,0.25);
+}
+
+.binary {
+    position: absolute;
+    top: -100px;
+    color: crimson;
+    font-size: 13px;
+    font-weight: bold;
+    text-shadow: 0 0 8px red;
+    white-space: pre;
+    line-height: 1.5;
+    animation: binaryFall linear forwards;
+}
+
+@keyframes binaryFall {
+    from {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 0.9;
+    }
+
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+.screenGlitch {
+    animation: screenGlitch 0.12s infinite;
+}
+
+@keyframes screenGlitch {
+    0% {
+        transform: translate(0);
+        filter: none;
+    }
+
+    20% {
+        transform: translate(-4px, 2px);
+        filter: hue-rotate(40deg);
+    }
+
+    40% {
+        transform: translate(4px, -2px);
+        filter: brightness(1.8);
+    }
+
+    60% {
+        transform: translate(-2px, -3px);
+    }
+
+    80% {
+        transform: translate(3px, 2px);
+        filter: hue-rotate(-40deg);
+    }
+
+    100% {
+        transform: translate(0);
+    }
+}
+
+body.glitchScreen {
+    animation: bodyGlitch 0.15s infinite;
+}
+
+@keyframes bodyGlitch {
+    0% {
+        background: black;
+    }
+
+    50% {
+        background: maroon;
+    }
+
+    100% {
+        background: black;
+    }
+}
+
+#errorPopup {
+    display: none;
+    position: fixed;
+    z-index: 20;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(390px, 90%);
+    background: black;
+    border: 1px solid crimson;
+    box-shadow:
+        0 0 15px red,
+        0 0 45px rgba(255,0,50,0.4);
+    text-align: left;
+    padding: 22px;
+    animation: popupIn 0.3s ease-out;
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.errorTitle {
+    color: crimson;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 1px solid darkred;
+    padding-bottom: 13px;
+    margin-bottom: 17px;
+    text-shadow: 0 0 10px red;
+}
+
+.errorText {
+    color: pink;
+    font-size: 12px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.errorText .danger {
+    color: crimson;
+    font-weight: bold;
+}
+
+#deleteVirus {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    background: darkred;
+    border: 1px solid crimson;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 12px red;
+    transition: 0.3s;
+}
+
+#deleteVirus:hover {
+    background: crimson;
+    color: black;
+    box-shadow: 0 0 25px red;
+}
+
+#systemLog {
+    display: none;
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    z-index: 15;
+    color: crimson;
+    font-size: 10px;
+    text-align: left;
+    line-height: 1.8;
+    text-shadow: 0 0 8px red;
+}
+
+/* HEART */
+
+#heart {
+    position: relative;
+    width: min(580px, 95vw);
+    height: min(450px, 75vw);
+    min-height: 300px;
+    margin: 20px auto;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.035);
+    }
+}
+
+.word {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    font-size: 10px;
+    color: crimson;
+    text-shadow:
+        0 0 4px red,
+        0 0 9px red,
+        0 0 15px darkred;
+    opacity: 0;
+    animation: appear 1.5s forwards, flicker 3s infinite;
+}
+
+@keyframes appear {
+    to {
+        opacity: 0.95;
+    }
+}
+
+@keyframes flicker {
+    0%, 18%, 22%, 60%, 100% {
+        opacity: 0.95;
+    }
+
+    20%, 62% {
+        opacity: 0.25;
+    }
+
+    21%, 63% {
+        opacity: 1;
+    }
+}
+
+#heart::after {
+    content: "";
+    position: absolute;
+    inset: 8% 10%;
+    border: 1px solid rgba(255, 20, 70, 0.35);
+    border-radius: 50%;
+    transform: rotate(-20deg);
+    animation: orbit 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes orbit {
+    to {
+        transform: rotate(340deg);
+    }
+}
+
+#finalMessage {
+    display: none;
+    margin: 30px auto;
+    max-width: 600px;
+    line-height: 2;
+    color: lightpink;
+    text-shadow: 0 0 10px crimson;
+    animation: appear 2s forwards;
+}
+
+#finalMessage h1 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+#finalMessage p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#finalMessage .sweet-message {
+    line-height: 2;
+    margin-bottom: 12px;
+}
+
+#finalMessage .system-message {
+    font-size: 11px;
+    line-height: 2.2;
+    opacity: 0.85;
+}
+
+#finalMessage strong {
+    color: crimson;
+    text-shadow: 0 0 12px red;
+}
+
+#replay {
+    background: transparent;
+    color: hotpink;
+    border: 1px solid crimson;
+    padding: 12px 25px;
+    margin-top: 25px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#replay:hover {
+    background: crimson;
+    color: black;
+    box-shadow: 0 0 20px crimson;
+}
+
+@media(max-width: 600px) {
+
+    #intro {
+        padding: 25px 8%;
+    }
+
+    .system,
+    .status,
+    .package {
+        font-size: 12px;
+    }
+
+    #heart {
+        height: 320px;
+    }
+
+    .word {
+        font-size: 6px;
+    }
+
+    #finalMessage h1 {
+        font-size: 20px;
+    }
+
+    #finalMessage p {
+        font-size: 12px;
+    }
+
+    #finalMessage .sweet-message {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    #finalMessage .system-message {
+        font-size: 9px;
+    }
+
+    #systemLog {
+        font-size: 8px;
+    }
+
+    .errorTitle {
+        font-size: 12px;
+    }
+}
